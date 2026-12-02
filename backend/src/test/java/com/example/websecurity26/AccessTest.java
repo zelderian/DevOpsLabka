@@ -137,4 +137,11 @@ class AccessTest {
         mvc.perform(get("/health")).andExpect(status().isOk());
         mvc.perform(get("/version")).andExpect(status().isOk());
     }
+
+    @Test
+    @DisplayName("14. Anonymous GET /metrics is not blocked by security")
+    void metricsArePublic() throws Exception {
+        mvc.perform(get("/metrics")).andExpect(result ->
+                org.assertj.core.api.Assertions.assertThat(result.getResponse().getStatus()).isNotIn(401, 403));
+    }
 }

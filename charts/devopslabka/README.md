@@ -93,3 +93,17 @@ helm test devopslabka -n devopslabka
 **Пріоритет значень** (від найслабшого до найсильнішого): `values.yaml` чарта → файли `-f`
 (у порядку перелічення, останній перемагає) → `--set` / `--set-string`. Тому
 `-f values-prod.yaml --set image.tag=1.2.0` встановить тег `1.2.0`, а решту — з prod.
+
+## Параметри ЛР-6 / ЛР-7
+
+| Параметр | За замовчуванням | Призначення |
+|---|---|---|
+| `rollout.enabled` | `false` | Rollout замість Deployment backend |
+| `rollout.canarySteps` | 25 → pause{} → 50 → 30s → 75 → 30s | кроки canary |
+| `analysis.enabled` | `false` | AnalysisTemplate `<release>-success-rate` |
+| `analysis.prometheusAddress` | `http://kps-prometheus.monitoring:9090` | адреса Prometheus |
+| `analysis.successThreshold` | `0.95` | мінімальна частка успішних запитів |
+| `serviceMonitor.enabled` | `false` | ServiceMonitor для `/metrics` |
+| `dashboard.enabled` | `false` | ConfigMap з дашбордом Grafana |
+| `alerts.enabled` | `false` | PrometheusRule на частку 5xx |
+| `backend.failRate` | `"0"` | частка штучних 500 на `/version` (env `FAIL_RATE` у поді) |
