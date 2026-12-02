@@ -25,7 +25,7 @@ public class SecurityConfig {
     SecurityFilterChain chain(HttpSecurity http, JwtService jwtService,
                               @Value("${app.csrf.enabled:true}") boolean csrfEnabled) throws Exception {
         http.authorizeHttpRequests(a -> a
-                .requestMatchers("/error", "/health", "/version").permitAll()
+                .requestMatchers("/error", "/health", "/version", "/metrics").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/authenticate").permitAll()
                 .requestMatchers("/api/v1/annotated/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/v1/items/**").hasAnyRole("ADMIN", "MANAGER", "USER")

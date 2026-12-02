@@ -2,7 +2,7 @@ FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 
 COPY pom.xml .
-RUN mvn -B -ntp dependency:go-offline
+RUN mvn -B -ntp dependency:go-offline || true
 
 COPY checkstyle.xml .
 COPY src ./src

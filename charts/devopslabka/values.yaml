@@ -6,6 +6,7 @@ image:
   pullPolicy: IfNotPresent
 
 backend:
+  failRate: "0"
   image:
     repository: ghcr.io/zelderian/devopslabka-backend
   replicaCount: 1
@@ -50,6 +51,8 @@ secrets:
 
 existingSecret: ""
 
+progressDeadlineSeconds: 600
+
 ingress:
   enabled: false
   className: nginx
@@ -60,3 +63,32 @@ hooks:
 
 tests:
   enabled: true
+
+rollout:
+  enabled: false
+  canarySteps:
+    - setWeight: 25
+    - pause: {}
+    - setWeight: 50
+    - pause: {duration: 30s}
+    - setWeight: 75
+    - pause: {duration: 30s}
+
+analysis:
+  enabled: false
+  prometheusAddress: http://kps-prometheus.monitoring:9090
+  successThreshold: 0.95
+  interval: 30s
+  count: 4
+  failureLimit: 1
+
+serviceMonitor:
+  enabled: false
+  interval: 15s
+
+dashboard:
+  enabled: false
+
+alerts:
+  enabled: false
+  errorRateThreshold: 0.05

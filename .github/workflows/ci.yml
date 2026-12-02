@@ -111,6 +111,20 @@ jobs:
             helm template devopslabka charts/devopslabka -f charts/devopslabka/$f | kubeconform -strict -summary
           done
 
+  lab8:
+    name: lab8 (lambda tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab8-localstack
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r tests/requirements.txt
+      - run: python -m pytest -q tests
+
   docker:
     name: docker (${{ matrix.service }})
     needs: [backend, frontend]

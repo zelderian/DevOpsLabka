@@ -136,6 +136,29 @@ CI-job `k8s (manifests, helm lint)` перевіряє маніфести і ч�
 
 Окремий репозиторій конфігурації [DevOpsLabka-gitops](https://github.com/zelderian/DevOpsLabka-gitops):
 App of Apps, чарт з ЛР-4 і `values-minikube.yaml`; реліз — зміна тегу образу комітом.
+Версію показує `GET /version` (тег образу передається в збірку як `APP_VERSION`).
+
+## Лабораторна №6 — Argo Rollouts (canary)
+
+`rollout.enabled: true` замінює Deployment backend на `Rollout` (`templates/backend-rollout.yaml`,
+спільний шаблон пода в `_backend-pod.tpl`). Кроки canary — у `rollout.canarySteps`:
+25% → ручна пауза → 50% → 30s → 75% → 30s. Canary обрано, бо backend stateless
+і невелика частка трафіку на нову версію одразу показує помилки без подвоєння ресурсів (як у blue-green).
+
+## Лабораторна №7 — Observability
+
+- `GET /metrics` — Micrometer/Prometheus: `http_server_requests_seconds_count|bucket`
+  з мітками `method`, `uri` (шаблон маршруту), `status`;
+- JSON-логи в stdout (`logstash`): `level`, `message`, `method`, `route`, `status`, `duration_ms`, `version`;
+- `FAIL_RATE` (0..1) — частка відповідей 500 на `/version` для демонстрації поганого релізу;
+- у чарті: `serviceMonitor`, `dashboard` (ConfigMap з `grafana_dashboard: "1"`, JSON у `dashboards/`),
+  `analysis` (AnalysisTemplate на частку успішних запитів ≥ 95%), `alerts` (PrometheusRule > 5% 5xx).
+
+## Лабораторна №8 — LocalStack (Lambda + API Gateway + DynamoDB)
+
+Каталог [lab8-localstack](lab8-localstack/README.md): Lambda на Python з CRUD над таблицею DynamoDB,
+REST API через API Gateway, розгортання скриптом AWS CLI (`deploy.ps1`), перевірка `test.ps1`,
+юніт-тести з moto в CI-job `lab8 (lambda tests)`.
 
 ## Попередні лабораторні з вебзахисту
 
